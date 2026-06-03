@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20" alignment="TOP_CENTER" 
+      xmlns="http://javafx.com/javafx/8" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="application.DownloadController"
+      style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
+    
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+    
+    <VBox alignment="CENTER" spacing="10">
+        <Text text="📥 File Download Simulator" fill="#00d4ff" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+        <Text text="تحميل الملفات" fill="#a8a8a8" style="-fx-font-size: 14;"/>
+    </VBox>
+  
+    <VBox spacing="10" style="-fx-background-color: #0f3460; -fx-background-radius: 15; -fx-padding: 15;">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="🎬" style="-fx-font-size: 24;"/>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="فيديو تعليمي - JavaFX Tutorial.mp4" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="file1Status" text="جاهز للتحميل" style="-fx-text-fill: #aaa; -fx-font-size: 12;"/>
+            </VBox>
+            <Label fx:id="file1Percent" text="0%" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 16;"/>
+        </HBox>
+        <ProgressBar fx:id="progressBar1" progress="0.0" prefHeight="12"/>
+    </VBox>
+    
+    <VBox spacing="10" style="-fx-background-color: #0f3460; -fx-background-radius: 15; -fx-padding: 15;">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="💻" style="-fx-font-size: 24;"/>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="برنامج تثبيت - IDE_Installer.exe" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="file2Status" text="جاهز للتحميل" style="-fx-text-fill: #aaa; -fx-font-size: 12;"/>
+            </VBox>
+            <Label fx:id="file2Percent" text="0%" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 16;"/>
+        </HBox>
+        <ProgressBar fx:id="progressBar2" progress="0.0" prefHeight="12"/>
+    </VBox>
+    
+    <VBox spacing="10" style="-fx-background-color: #0f3460; -fx-background-radius: 15; -fx-padding: 15;">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="📁" style="-fx-font-size: 24;"/>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="مشروع كامل - Project_Source.zip" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="file3Status" text="جاهز للتحميل" style="-fx-text-fill: #aaa; -fx-font-size: 12;"/>
+            </VBox>
+            <Label fx:id="file3Percent" text="0%" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 16;"/>
+        </HBox>
+        <ProgressBar fx:id="progressBar3" progress="0.0" prefHeight="12"/>
+    </VBox>
+    
+    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+        <Button fx:id="startButton" text="▶ بدء التحميل" onAction="#handleStartDownload" 
+                style="-fx-background-color: #00d4ff; -fx-text-fill: #1a1a2e; -fx-font-size: 16; -fx-font-weight: bold; -fx-padding: 10 30; -fx-background-radius: 25;"/>
+        <Button fx:id="resetButton" text="🔄 إعادة تعيين" onAction="#handleReset" 
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-padding: 10 30; -fx-background-radius: 25;" disable="true"/>
+    </HBox>
+    
+    <VBox alignment="CENTER" spacing="5" style="-fx-padding: 15 0 0 0;">
+        <Label fx:id="globalStatus" text="..." style="-fx-text-fill: #aaa; -fx-font-size: 12;"/>
+        <ProgressBar fx:id="globalProgress" progress="0.0" prefWidth="300" prefHeight="8"/>
+    </VBox>
+    
+</VBox>
